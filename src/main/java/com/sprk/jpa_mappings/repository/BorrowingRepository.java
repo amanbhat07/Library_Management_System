@@ -43,4 +43,6 @@ public interface BorrowingRepository extends JpaRepository<BorrowingModel, Long>
 
 //
 //    List<BorrowingModel> findByBorrower_Id(Long userId);
+
+    List<BorrowingModel> findByBorrower_Id(Long userId);
 }

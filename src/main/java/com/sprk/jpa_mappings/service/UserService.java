@@ -185,4 +185,25 @@ public class UserService {
 //    }
 
 
+
+    public APIResponse<?> getBooksBorrowedByUserId(Long userId) {
+        // search for user if it exist or not ?
+        UserModel userModel = userRepository.findById(userId)
+                .orElseThrow(() -> new DataNotFoundException("User with id (" + userId + ") not found."));
+
+        List<BorrowingModel> borrowingRecords = borrowingRepository.findByBorrower_Id(userId);
+
+        List<BookResponseV3> borrowedBooks = borrowingRecords
+                .stream()
+                .map(br -> BookResponseV3.builder()
+                        .bookId(br.getBook().getId())
+                        .title(br.getBook().getTitle())
+                        .price(br.getBook().getPrice())
+                        .borrowDate(br.getBorrowDate())
+                        .build())
+                .collect(Collectors.toList());
+        return APIResponse.builder()
+                .data(borrowedBooks)
+                .build();
+    }
 }

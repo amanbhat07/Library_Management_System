@@ -76,5 +76,11 @@ public class UserController {
 //                .status(HttpStatus.OK)
 //                .body(userService.getBooksBorrowedByUserId(userId));
 //    }
+    @GetMapping("/borrowed/{userId}")
+    public ResponseEntity<?> getBooksBorrowedByUserId(@PathVariable Long userId){
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(userService.getBooksBorrowedByUserId(userId));
+    }
 
 }
